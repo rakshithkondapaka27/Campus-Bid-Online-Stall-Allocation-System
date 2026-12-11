@@ -1,0 +1,16 @@
+venv/
+.env
+instance/
+__pycache__/
+*.pyc
+*.log
+test_bid.py
+verify_vendor.py
+.venv
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store

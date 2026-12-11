@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}My Bids - Campus Bid{% endblock %}
+
+{% block content %}
+<div class="my-bids-section">
+    <h2 class="mb-4">My Bids</h2>
+
+    {% if bids %}
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Stall Name</th>
+                    <th>Location</th>
+                    <th>Bid Amount</th>
+                    <th>Base Price</th>
+                    <th>Status</th>
+                    <th>Bid Time</th>
+                    <th>Event Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bid in bids %}
+                <tr>
+                    <td>{{ bid.stall.name }}</td>
+                    <td>{{ bid.stall.location }}</td>
+                    <td class="text-primary fw-bold">₹{{ "%.2f"|format(bid.amount) }}</td>
+                    <td>₹{{ "%.2f"|format(bid.stall.base_price) }}</td>
+                    <td>
+                        {% if bid.status == 'pending' %}
+                        <span class="badge bg-warning">Pending</span>
+                        {% elif bid.status == 'accepted' %}
+                        <span class="badge bg-success">Accepted</span>
+                        {% elif bid.status == 'rejected' %}
+                        <span class="badge bg-danger">Rejected</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ bid.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                    <td>{{ bid.stall.event_date.strftime('%B %d, %Y') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+        <p>You haven't placed any bids yet.</p>
+        <a href="{{ url_for('main.stalls') }}" class="btn btn-primary mt-2">View Available Stalls</a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    .my-bids-section {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .table th {
+        background-color: #f8f9fa;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+</style>
+{% endblock %}
